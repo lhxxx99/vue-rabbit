@@ -4,6 +4,7 @@ import { onMounted, ref } from 'vue'
 import { useRoute } from 'vue-router'
 import { getBannerAPI } from '@/apis/home'
 import GoodsItem from '../Home/components/GoodsItem.vue'
+import { onBeforeRouteUpdate } from 'vue-router'
 
 const bannerList = ref([])
 
@@ -18,13 +19,20 @@ onMounted(() => getBanner())
 // 获取数据
 const categoryData = ref({})
 const route = useRoute()
-const getCategory = async () => {
-  const res = await getCategoryAPI(route.params.id)
+const getCategory = async (id = route.params.id) => {
+  const res = await getCategoryAPI(id)
   categoryData.value = res.result
 }
 onMounted(() => {
   getCategory()
 })
+
+// 当路由发生变化时，重新获取数据
+onBeforeRouteUpdate((to) => {
+
+  getCategory(to.params.id)
+})
+
 </script>
 
 <template>
