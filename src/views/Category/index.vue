@@ -1,37 +1,16 @@
 <script setup>
-import { getCategoryAPI } from '@/apis/category'
-import { onMounted, ref } from 'vue'
-import { useRoute } from 'vue-router'
-import { getBannerAPI } from '@/apis/home'
 import GoodsItem from '../Home/components/GoodsItem.vue'
-import { onBeforeRouteUpdate } from 'vue-router'
+import { useBanner } from '@/views/Category/composables/useBanner'
+import { useCategory } from '@/views/Category/composables/useCategory'
 
-const bannerList = ref([])
 
-const getBanner = async () => {
-  const res = await getBannerAPI({ distributionSite: '2' })
-  console.log(res);
-  bannerList.value = res.result
-}
+const { bannerList } = useBanner()
+const { categoryData } = useCategory()
 
-onMounted(() => getBanner())
 
-// 获取数据
-const categoryData = ref({})
-const route = useRoute()
-const getCategory = async (id = route.params.id) => {
-  const res = await getCategoryAPI(id)
-  categoryData.value = res.result
-}
-onMounted(() => {
-  getCategory()
-})
 
-// 当路由发生变化时，重新获取数据
-onBeforeRouteUpdate((to) => {
 
-  getCategory(to.params.id)
-})
+
 
 </script>
 
