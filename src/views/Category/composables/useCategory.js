@@ -1,6 +1,6 @@
 // 封装分类页面相关数据和方法
 // 获取数据
-import { getCategoryAPI } from '@/api/category'
+import { getCategoryAPI } from '@/apis/category.js'
 import { onMounted, ref } from 'vue'
 import { useRoute } from 'vue-router'
 import { onBeforeRouteUpdate } from 'vue-router'

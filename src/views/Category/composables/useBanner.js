@@ -1,6 +1,6 @@
 // 封装banner轮播图相关
 import { ref, onMounted } from 'vue'
-import { getBannerAPI } from '@/api/home'
+import { getBannerAPI } from '@/apis/home.js'
 
 export function useBanner() {
   const bannerList = ref([])
