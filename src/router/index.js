@@ -31,6 +31,11 @@ const router = createRouter({
       component: Login
     }
   ],
+  // 路由行为配置项
+  scrollBehavior() {
+    // 始终滚动到顶部
+    return { top: 0 }
+  }
 })
 
 export default router
