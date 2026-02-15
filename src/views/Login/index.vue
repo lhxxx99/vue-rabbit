@@ -1,7 +1,10 @@
 <script setup>
-// import { tr } from 'element-plus/es/locale';
 // import { acceptHMRUpdate } from 'pinia';
 import { ref } from 'vue';
+import { loginAPI } from '@/apis/user.js';
+import 'element-plus/theme-chalk/el-message.css';
+import { ElMessage } from 'element-plus';
+import { useRouter } from 'vue-router';
 
 // 表单校验
 const form = ref({
@@ -31,7 +34,25 @@ const rules = {
     }
   ],
 }
-
+const formRef = ref(null);
+const router = useRouter();
+const doLogin = () => {
+  const { account, password } = form.value;
+  formRef.value.validate(async (valid) => {
+    if (valid) {
+      const res = await loginAPI({ account, password })
+      console.log(res);
+      ElMessage({
+        message: '登录成功',
+        type: 'success',
+      })
+      router.replace({ path: '/' });
+    } else {
+      console.log('验证失败');
+      return false;
+    }
+  });
+}
 
 </script>
 
@@ -57,7 +78,7 @@ const rules = {
         </nav>
         <div class="account-box">
           <div class="form">
-            <el-form :model="form" :rules="rules" label-position="right" label-width="60px" status-icon>
+            <el-form ref="formRef" :model="form" :rules="rules" label-position="right" label-width="60px" status-icon>
               <el-form-item prop="account" label="账户">
                 <el-input v-model="form.account" />
               </el-form-item>
@@ -69,7 +90,7 @@ const rules = {
                   我已同意隐私条款和服务条款
                 </el-checkbox>
               </el-form-item>
-              <el-button size="large" class="subBtn">点击登录</el-button>
+              <el-button size="large" class="subBtn " @click="doLogin">点击登录</el-button>
             </el-form>
           </div>
         </div>
