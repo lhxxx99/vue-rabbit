@@ -1,11 +1,13 @@
 <script setup>
-import { acceptHMRUpdate } from 'pinia';
+// import { tr } from 'element-plus/es/locale';
+// import { acceptHMRUpdate } from 'pinia';
 import { ref } from 'vue';
 
 // 表单校验
 const form = ref({
   account: '',
   password: '',
+  agree: true,
 })
 
 const rules = {
@@ -15,7 +17,19 @@ const rules = {
   password: [
     { required: true, message: '密码不能为空', trigger: 'blur' },
     { min: 6, max: 14, message: '密码长度6-14位', trigger: 'blur' },
-  ]
+  ],
+  agree: [
+    {
+      validator: (rule, value, callback) => {
+        if (!value) {
+          callback(new Error('请同意隐私条款和服务条款'));
+        } else {
+          callback();
+        }
+      },
+      trigger: 'change',
+    }
+  ],
 }
 
 
@@ -50,8 +64,8 @@ const rules = {
               <el-form-item prop="password" label="密码">
                 <el-input v-model="form.password" type="password" />
               </el-form-item>
-              <el-form-item label-width="22px">
-                <el-checkbox size="large">
+              <el-form-item prop="agree" label-width="22px">
+                <el-checkbox v-model="form.agree" size="large">
                   我已同意隐私条款和服务条款
                 </el-checkbox>
               </el-form-item>
