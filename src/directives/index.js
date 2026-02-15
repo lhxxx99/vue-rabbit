@@ -9,7 +9,7 @@ export const lazyPlugin = {
         // el：指令绑定的元素
         // binding：一个对象，包含指令的相关信息
 
-        console.log(el, binding.value);
+        // console.log(el, binding.value);
         const { stop } = useIntersectionObserver(
           el,
           ([{ isIntersecting }]) => {
