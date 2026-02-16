@@ -20,6 +20,16 @@ export const useCartStore = defineStore('cart', () => {
   const delCart = (skuId) => {
     cartList.value = cartList.value.filter(item => item.skuId !== skuId)
   }
+  // 单选功能
+  const singleCheck = (skuId, selected) => {
+    const item = cartList.value.find(item => item.skuId === skuId)
+    item.selected = selected
+  }
+  // 全选功能
+  const allCheck = (selected) => {
+    cartList.value.forEach(item => item.selected = selected)
+  }
+
   // 计算属性
   // 总数量
   const allCount = computed(() => {
@@ -29,18 +39,21 @@ export const useCartStore = defineStore('cart', () => {
   const allPrice = computed(() => {
     return cartList.value.reduce((prev, item) => prev + (item.price * item.count), 0)
   })
-  // 单选功能
-  const singleCheck = (skuId, selected) => {
-    const item = cartList.value.find(item => item.skuId === skuId)
-    item.selected = selected
-  }
+
+
+  // 是否全选
+  const isAll = computed(() => {
+    return cartList.value.every(item => item.selected)
+  })
 
   return {
     cartList,
     allCount,
     allPrice,
+    isAll,
     addCart,
     delCart,
-    singleCheck
+    singleCheck,
+    allCheck
   }
 }, { persist: true })
