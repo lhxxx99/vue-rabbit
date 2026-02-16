@@ -45,7 +45,10 @@ export const useCartStore = defineStore('cart', () => {
       cartList.value = cartList.value.filter(item => item.skuId !== skuId)
     }
   }
-
+  // 清除购物车
+  const clearCart = () => {
+    cartList.value = []
+  }
   // 单选功能
   const singleCheck = (skuId, selected) => {
     const item = cartList.value.find(item => item.skuId === skuId)
@@ -87,6 +90,7 @@ export const useCartStore = defineStore('cart', () => {
     isAll,
     addCart,
     delCart,
+    clearCart,
     singleCheck,
     allCheck,
     selectedCount,
