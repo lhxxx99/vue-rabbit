@@ -46,6 +46,14 @@ export const useCartStore = defineStore('cart', () => {
     return cartList.value.every(item => item.selected)
   })
 
+  // 已选择数量
+  const selectedCount = computed(() => {
+    return cartList.value.reduce((prev, item) => prev + (item.selected ? item.count : 0), 0)
+  })
+  // 已选择商品价格
+  const selectedPrice = computed(() => {
+    return cartList.value.reduce((prev, item) => prev + (item.selected ? item.price * item.count : 0), 0)
+  })
   return {
     cartList,
     allCount,
@@ -54,6 +62,8 @@ export const useCartStore = defineStore('cart', () => {
     addCart,
     delCart,
     singleCheck,
-    allCheck
+    allCheck,
+    selectedCount,
+    selectedPrice
   }
 }, { persist: true })
