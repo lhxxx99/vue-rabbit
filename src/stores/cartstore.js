@@ -1,21 +1,34 @@
 // 封装购物车模块
 import { defineStore } from 'pinia'
 import { computed, ref } from 'vue'
+import { useUserStore } from './user'
+import { insertCartAPI, findNewCartListAPI } from '@/apis/cart'
 
 export const useCartStore = defineStore('cart', () => {
+  const userStore = useUserStore()
+  const isLogin = computed(() => userStore.userInfo.token)
   // 定义state
   const cartList = ref([])
   // 定义action
-  const addCart = (goods) => {
-    // 添加购物车操作
-    const item = cartList.value.find(item => item.skuId === goods.skuId)
-    if (item) {
-      // 已存在该商品
-      item.count += goods.count
-    } else {
-      // 不存在该商品
-      cartList.value.push(goods)
+  const addCart = async (goods) => {
+    const { skuId, count } = goods
+    if (isLogin.value) {
+      await insertCartAPI({ skuId, count })
+      const res = await findNewCartListAPI()
+      cartList.value = res.result
     }
+    else {
+      // 添加购物车操作
+      const item = cartList.value.find(item => item.skuId === goods.skuId)
+      if (item) {
+        // 已存在该商品
+        item.count += goods.count
+      } else {
+        // 不存在该商品
+        cartList.value.push(goods)
+      }
+    }
+
   }
   const delCart = (skuId) => {
     cartList.value = cartList.value.filter(item => item.skuId !== skuId)
