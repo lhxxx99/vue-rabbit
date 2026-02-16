@@ -1,8 +1,8 @@
 // 封装购物车模块
 import { defineStore } from 'pinia'
 import { computed, ref } from 'vue'
-import { useUserStore } from './user'
-import { insertCartAPI, findNewCartListAPI } from '@/apis/cart'
+import { useUserStore } from './userstore'
+import { insertCartAPI, findNewCartListAPI, delCartAPI } from '@/apis/cart'
 
 export const useCartStore = defineStore('cart', () => {
   const userStore = useUserStore()
@@ -10,12 +10,17 @@ export const useCartStore = defineStore('cart', () => {
   // 定义state
   const cartList = ref([])
   // 定义action
+  // 获取购物车列表
+  const updateNewList = async () => {
+    const res = await findNewCartListAPI()
+    cartList.value = res.result
+  }
+  // 加入购物车
   const addCart = async (goods) => {
     const { skuId, count } = goods
     if (isLogin.value) {
       await insertCartAPI({ skuId, count })
-      const res = await findNewCartListAPI()
-      cartList.value = res.result
+      updateNewList()
     }
     else {
       // 添加购物车操作
@@ -30,9 +35,17 @@ export const useCartStore = defineStore('cart', () => {
     }
 
   }
-  const delCart = (skuId) => {
-    cartList.value = cartList.value.filter(item => item.skuId !== skuId)
+  // 删除购物车
+  const delCart = async (skuId) => {
+    if (isLogin.value) {
+      await delCartAPI([skuId])
+      updateNewList()
+    }
+    else {
+      cartList.value = cartList.value.filter(item => item.skuId !== skuId)
+    }
   }
+
   // 单选功能
   const singleCheck = (skuId, selected) => {
     const item = cartList.value.find(item => item.skuId === skuId)

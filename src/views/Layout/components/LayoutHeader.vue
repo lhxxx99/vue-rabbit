@@ -2,7 +2,7 @@
 import HeaderCart from './HeaderCart.vue'
 
 
-import { useCategoryStore } from '@/stores/category';
+import { useCategoryStore } from '@/stores/categorystore';
 const categoryStore = useCategoryStore()
 </script>
 
