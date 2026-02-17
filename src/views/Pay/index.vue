@@ -1,8 +1,19 @@
 <script setup>
+import { getorderAPI } from '@/apis/pay'
+import { onMounted, ref } from 'vue';
+import { useRoute } from 'vue-router';
+const route = useRoute()
+const payInfo = ref({})
+const getPayInfo = async () => {
+  const res = await getorderAPI(route.query.id)
+  payInfo.value = res.result
+}
+onMounted(() => {
+  getPayInfo()
+})
 
 
 
-const payInfo = {}
 </script>
 
 
